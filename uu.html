@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plantilla CA Osasuna</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+/* MENU */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 3px 15px #0005;
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    min-height: 78px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 900;
+    text-decoration: none;
+    color: #111;
+}
+
+.brand span {
+    color: #e30613;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: #e30613;
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* PLANTILLA */
+
+.plantilla-os {
+    background: radial-gradient(ellipse at top, #302020, #101010 65%);
+    padding: 70px 5%;
+}
+
+.titulo-principal {
+    text-align: center;
+    color: #e30613;
+    font-size: clamp(35px, 5vw, 58px);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #bbb;
+    margin-bottom: 60px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* GRUPOS */
+
+.grupo-jugadores {
+    max-width: 1250px;
+    margin: 0 auto 65px;
+}
+
+.grupo-jugadores h3 {
+    background: linear-gradient(90deg, #e30613, #a9000b);
+    border-left: 8px solid #002d72;
+    padding: 17px 22px;
+    font-size: 25px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    border-radius: 5px;
+}
+
+.grid-jugadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+/* TARJETAS */
+
+.tarjeta-jugador {
+    background: linear-gradient(180deg, #252525, #151515);
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid #333;
+    border-bottom: 5px solid #e30613;
+    transition: .35s;
+}
+
+.tarjeta-jugador:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px #e3061350;
+}
+
+/* FOTOGRAFIAS OFICIALES */
+
+.foto-contenedor {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(180deg, #f1f1f1, #d8d8d8);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tarjeta-jugador img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    transition: transform .4s;
+}
+
+.tarjeta-jugador:hover img {
+    transform: scale(1.04);
+}
+
+/* INFORMACION */
+
+.info-jugador {
+    padding: 20px 10px;
+}
+
+.numero-jugador {
+    display: inline-block;
+    background: linear-gradient(135deg, #e30613, #a9000b);
+    padding: 7px 20px;
+    border-radius: 30px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.info-jugador h4 {
+    font-size: 18px;
+    margin: 13px 0 6px;
+}
+
+.info-jugador p {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* PIE */
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 3px solid #e30613;
+}
+
+footer h3 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+footer span {
+    color: #e30613;
+}
+
+footer p {
+    color: #aaa;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* MOVILES */
+
+@media(max-width:760px) {
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .grid-jugadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .foto-contenedor {
+        height: 230px;
+    }
+
+    .info-jugador {
+        padding: 15px 5px;
+    }
+
+    .info-jugador h4 {
+        font-size: 15px;
+    }
+
+    .numero-jugador {
+        font-size: 17px;
+        padding: 6px 15px;
+    }
+
+    .grupo-jugadores h3 {
+        font-size: 21px;
+    }
+}
+
+@media(max-width:380px) {
+    .foto-contenedor {
+        height: 185px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU SUPERIOR -->
+
+<header>
+<div class="navbar">
+
+<a href="index.html" class="brand">
+C.A. <span>OSASUNA</span>
+</a>
+
+<button class="menu-button"
+id="menuButton"
+aria-label="Abrir menú"
+aria-expanded="false">☰</button>
+
+<nav>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html#inicio">Inicio</a></li>
+<li><a href="index.html#historia">Historia</a></li>
+<li><a href="index.html#titulos">Palmarés</a></li>
+<li><a href="pla.html">Plantilla</a></li>
+<li><a href="ley.html">Leyendas</a></li>
+<li><a href="sad.html">El Sadar</a></li>
+</ul>
+</nav>
+
+</div>
+</header>
+
+<!-- PLANTILLA -->
+
+<section class="plantilla-os">
+
+<h2 class="titulo-principal">Nuestra plantilla</h2>
+
+<p class="subtitulo">
+CLUB ATLÉTICO OSASUNA · JUGADORES ROJILLOS
+</p>
+
+<div id="contenedor-jugadores"></div>
+
+</section>
+
+<!-- PIE -->
+
+<footer>
+<h3>C.A. <span>OSASUNA</span></h3>
+<p>EL ORGULLO DE NAVARRA ❤️💙</p>
+</footer>
+
+<script>
+
+/* MENU MOVIL */
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+
+    navLinks.classList.toggle("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        navLinks.classList.contains("open")
+    );
+
+});
+
+navLinks.querySelectorAll("a").forEach(enlace => {
+
+    enlace.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+/* JUGADORES Y FOTOGRAFIAS OFICIALES */
+
+const jugadores = [
+
+/* PORTEROS */
+
+{
+nombre: "Sergio Herrera",
+numero: 1,
+posicion: "Porteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/s_herrera1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Aitor Fernández",
+numero: 13,
+posicion: "Porteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/aitorfdez_1sinfondo_png_RetratoGrande.webp"
+},
+
+/* DEFENSAS */
+
+{
+nombre: "Jorge Herrando",
+numero: 5,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/herrando1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Diego Rico",
+numero: 15,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/diegoricosinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Valentin Rosier",
+numero: 19,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/v_rosier1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Enzo Boyomo",
+numero: 22,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/boyomo1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Abel Bretones",
+numero: 23,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/abelbretones1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Alejandro Catena",
+numero: 24,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/catena1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Arguibide",
+numero: 27,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/arguibide1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Rockson Yeboah",
+numero: 48,
+posicion: "Defensas",
+foto: "https://www.osasuna.es/public/Image/2026/8/rockson_png_RetratoGrande.webp"
+},
+
+/* CENTROCAMPISTAS */
+
+{
+nombre: "Lucas Torró",
+numero: 6,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/torr1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Jon Moncayola",
+numero: 7,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/moncayola1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Iker Muñoz",
+numero: 8,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/ikermuoz1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Aimar Oroz",
+numero: 10,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/aimar1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Rubén García",
+numero: 14,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/rubngarcasin1fondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Moi Gómez",
+numero: 16,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/moigmez1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Romain Del Castillo",
+numero: 20,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/9/partedn2026-09-03_r1jp9066copia_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Mauro Echegoyen",
+numero: 26,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/saiz7509copia_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Asier Osambela",
+numero: 29,
+posicion: "Centrocampistas",
+foto: "https://www.osasuna.es/public/Image/2026/8/osambela_png_RetratoGrande.webp"
+},
+
+/* DELANTEROS */
+
+{
+nombre: "Raúl García",
+numero: 9,
+posicion: "Delanteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/ral1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Kike Barja",
+numero: 11,
+posicion: "Delanteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/kikebarja1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Ante Budimir",
+numero: 17,
+posicion: "Delanteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/budimir1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Raúl Moro",
+numero: 18,
+posicion: "Delanteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/moro1sinfondo_png_RetratoGrande.webp"
+},
+
+{
+nombre: "Dubasin",
+numero: 21,
+posicion: "Delanteros",
+foto: "https://www.osasuna.es/public/Image/2026/8/dubasin1sinfondo_png_RetratoGrande.webp"
+}
+
+];
+
+
+/* POSICIONES */
+
+const posiciones = [
+    "Porteros",
+    "Defensas",
+    "Centrocampistas",
+    "Delanteros"
+];
+
+
+/* CREAR TARJETAS */
+
+const contenedor = document.getElementById(
+    "contenedor-jugadores"
+);
+
+posiciones.forEach(posicion => {
+
+    const grupo = document.createElement("div");
+    grupo.className = "grupo-jugadores";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = posicion;
+
+    const grid = document.createElement("div");
+    grid.className = "grid-jugadores";
+
+    jugadores
+    .filter(jugador => jugador.posicion === posicion)
+    .forEach(jugador => {
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta-jugador";
+
+        const fotoContenedor = document.createElement("div");
+        fotoContenedor.className = "foto-contenedor";
+
+        const foto = document.createElement("img");
+
+        foto.src = jugador.foto;
+        foto.alt = "Fotografía oficial de " + jugador.nombre;
+        foto.loading = "lazy";
+        foto.decoding = "async";
+
+        foto.onerror = function() {
+            this.alt = "No se pudo cargar la fotografía de " + jugador.nombre;
+            this.style.visibility = "hidden";
+        };
+
+        const info = document.createElement("div");
+        info.className = "info-jugador";
+
+        const numero = document.createElement("span");
+        numero.className = "numero-jugador";
+        numero.textContent = jugador.numero;
+
+        const nombre = document.createElement("h4");
+        nombre.textContent = jugador.nombre;
+
+        const puesto = document.createElement("p");
+        puesto.textContent = jugador.posicion;
+
+        info.append(numero, nombre, puesto);
+
+        fotoContenedor.appendChild(foto);
+
+        tarjeta.append(fotoContenedor, info);
+
+        grid.appendChild(tarjeta);
+
+    });
+
+    grupo.append(titulo, grid);
+
+    contenedor.appendChild(grupo);
+
+});
+
+</script>
+
+</body>
+</html>

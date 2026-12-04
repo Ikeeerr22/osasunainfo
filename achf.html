@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>El Sadar - CA Osasuna</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+/* MENU SUPERIOR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 3px 15px #0004;
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    min-height: 78px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 900;
+    text-decoration: none;
+    color: #111;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: #e30613;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #e30613;
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 580px;
+    background:
+    linear-gradient(rgba(0,0,0,.40), rgba(0,0,0,.75)),
+    url("https://www.osasuna.es/public/Image/2025/6/imagencabecera-23_jpg_ApaisadaHeader.webp")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.portada-contenido {
+    max-width: 850px;
+}
+
+.portada h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    font-weight: 900;
+    text-shadow: 2px 3px 10px black;
+    margin-bottom: 20px;
+}
+
+.portada h1 span {
+    color: #ed1c3b;
+}
+
+.portada p {
+    font-size: 21px;
+    color: #eee;
+    margin-bottom: 30px;
+}
+
+.boton-portada {
+    display: inline-block;
+    background: #e30613;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.boton-portada:hover {
+    background: #a9000b;
+    transform: translateY(-4px);
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 7%;
+}
+
+.titulo-seccion {
+    text-align: center;
+    color: #e30613;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 45px;
+    line-height: 1.7;
+}
+
+.texto {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+    color: #ccc;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* HISTORIA */
+
+.historia {
+    background: #151515;
+}
+
+.historia-contenido {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.historia-fotos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.historia-fotos img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.historia-fotos img:hover {
+    transform: scale(1.025);
+}
+
+/* DATOS */
+
+.datos {
+    background: linear-gradient(90deg, #e30613, #a9000b);
+    padding: 55px 7%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.dato {
+    padding: 15px;
+}
+
+.dato h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dato p {
+    font-size: 15px;
+    color: #ffe5e5;
+}
+
+/* GALERIA */
+
+.galeria {
+    background: #101010;
+}
+
+.galeria-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.foto {
+    height: 300px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #252525;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+    display: block;
+}
+
+.foto:hover img {
+    transform: scale(1.07);
+}
+
+/* AFICION */
+
+.aficion {
+    background: #1d1d1d;
+}
+
+.aficion .titulo-seccion {
+    color: #ed1c3b;
+}
+
+.aficion-fotos {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.aficion-fotos img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.aficion-fotos img:hover {
+    transform: scale(1.03);
+}
+
+/* BOTON VOLVER */
+
+.volver {
+    text-align: center;
+    background: #101010;
+    padding: 45px 20px;
+}
+
+.volver a {
+    display: inline-block;
+    background: #e30613;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.volver a:hover {
+    background: #a9000b;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    border-top: 3px solid #e30613;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+footer span {
+    color: #e30613;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+/* MOVILES */
+
+@media(max-width:760px) {
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .portada {
+        min-height: 430px;
+    }
+
+    .portada p {
+        font-size: 17px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .historia-fotos,
+    .galeria-grid,
+    .aficion-fotos {
+        grid-template-columns: 1fr;
+    }
+
+    .historia-fotos img,
+    .aficion-fotos img {
+        height: 240px;
+    }
+
+    .foto {
+        height: 250px;
+    }
+
+    .datos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+@media(max-width:380px) {
+
+    .portada h1 {
+        font-size: 36px;
+    }
+
+    .datos {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU SUPERIOR -->
+
+<header>
+
+<div class="navbar">
+
+<a href="index.html" class="brand">
+C.A. <span>OSASUNA</span>
+</a>
+
+<button class="menu-button"
+id="menuButton"
+aria-label="Abrir menú"
+aria-expanded="false">
+☰
+</button>
+
+<nav>
+
+<ul class="nav-links" id="navLinks">
+
+<li><a href="index.html#inicio">Inicio</a></li>
+
+<li><a href="index.html#historia">Historia</a></li>
+
+<li><a href="index.html#titulos">Palmarés</a></li>
+
+<li><a href="uu.html">Plantilla</a></li>
+
+<li><a href="pr.html">Leyendas</a></li>
+
+<li><a href="achf.html">El Sadar</a></li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<!-- PORTADA -->
+
+<div class="portada" id="inicio">
+
+<div class="portada-contenido">
+
+<h1>EL <span>SADAR</span></h1>
+
+<p>
+El templo del osasunismo.
+Donde late el corazón rojillo.
+</p>
+
+<a href="#historia" class="boton-portada">
+DESCUBRE EL ESTADIO
+</a>
+
+</div>
+
+</div>
+
+
+<!-- HISTORIA -->
+
+<section class="historia" id="historia">
+
+<div class="historia-contenido">
+
+<h2 class="titulo-seccion">
+La historia de El Sadar
+</h2>
+
+<p class="texto">
+
+El estadio El Sadar es la casa del Club Atlético Osasuna.
+Fue inaugurado el 2 de septiembre de 1967 y desde entonces
+se ha convertido en uno de los lugares más importantes
+de la historia del fútbol navarro.
+
+A lo largo de los años ha vivido grandes partidos,
+victorias inolvidables y momentos históricos.
+
+En 2021 recibió el premio al mejor estadio del mundo
+en una votación organizada por StadiumDB.
+
+El Sadar es mucho más que un estadio:
+es un símbolo de Pamplona y del sentimiento rojillo.
+
+</p>
+
+<div class="historia-fotos">
+
+<img
+src="https://www.osasuna.es/public/Image/2025/6/imagencabecera-23_jpg_ApaisadaHeader.webp"
+alt="Estadio El Sadar">
+
+<img
+src="https://www.europlan-online.de/files/bd1acd666e657f015445d90091906a1c.jpg"
+alt="El Sadar iluminado">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DATOS -->
+
+<div class="datos" id="datos">
+
+<div class="dato">
+<h3>1967</h3>
+<p>Año de inauguración</p>
+</div>
+
+<div class="dato">
+<h3>23.516</h3>
+<p>Capacidad aproximada</p>
+</div>
+
+<div class="dato">
+<h3>PAMPLONA</h3>
+<p>Ubicación</p>
+</div>
+
+<div class="dato">
+<h3>CAO</h3>
+<p>Club Atlético Osasuna</p>
+</div>
+
+</div>
+
+
+<!-- GALERIA -->
+
+<section class="galeria" id="galeria">
+
+<h2 class="titulo-seccion">
+Galería de El Sadar
+</h2>
+
+<p class="subtitulo">
+Descubre algunos de los rincones más especiales
+del estadio rojillo.
+</p>
+
+<div class="galeria-grid">
+
+<div class="foto">
+<img
+src="https://www.osasuna.es/public/Image/2025/6/imagencabecera-23_jpg_ApaisadaHeader.webp"
+alt="Vista panorámica de El Sadar"
+loading="lazy">
+</div>
+
+<div class="foto">
+<img
+src="https://stadiumdb.com/pictures/stadiums/esp/estadio_el_sadar/estadio_el_sadar20.jpg"
+alt="Gradas de El Sadar"
+loading="lazy">
+</div>
+
+<div class="foto">
+<img
+src="https://www.europlan-online.de/files/bd1acd666e657f015445d90091906a1c.jpg"
+alt="Estadio iluminado"
+loading="lazy">
+</div>
+
+<div class="foto">
+<img
+src="https://estaticosgn-cdn.deia.eus/clip/154a12f3-13b9-499e-a44c-6ecc8bdc7464_16-9-discover-aspect-ratio_default_0.jpg"
+alt="Ambiente en El Sadar"
+loading="lazy">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AFICION -->
+
+<section class="aficion" id="aficion">
+
+<h2 class="titulo-seccion">
+La afición rojilla
+</h2>
+
+<p class="texto">
+
+El Sadar no sería lo mismo sin su afición.
+
+Los seguidores de Osasuna acompañan al equipo
+en cada partido, llenando las gradas de cánticos,
+banderas y pasión.
+
+Su apoyo convierte cada encuentro en una experiencia
+única y hace que el estadio sea uno de los campos
+con mayor ambiente del fútbol español.
+
+Ser de Osasuna es un sentimiento que pasa
+de generación en generación.
+
+</p>
+
+<div class="aficion-fotos">
+
+<img
+src="https://imagenes.diariodenavarra.es/files/article_main_microformat/uploads/2022/08/13/68b017beb97a0.jpeg"
+alt="Afición de Osasuna en El Sadar"
+loading="lazy">
+
+<img
+src="https://estaticosgn-cdn.deia.eus/clip/2ff16fe5-a388-4e03-8f1d-abb5e3f5fe5c_16-9-discover-aspect-ratio_default_0.jpg"
+alt="Ambiente rojillo en el estadio"
+loading="lazy">
+
+</div>
+
+</section>
+
+
+<!-- VOLVER -->
+
+<div class="volver">
+
+<a href="index.html">
+VOLVER A INICIO
+</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>C.A. <span>OSASUNA</span></h3>
+
+<p>EL ORGULLO DE NAVARRA ❤️💙</p>
+
+<p>Desde 1967, la casa de Osasuna.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+
+    navLinks.classList.toggle("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        navLinks.classList.contains("open")
+    );
+
+});
+
+navLinks.querySelectorAll("a").forEach(enlace => {
+
+    enlace.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
